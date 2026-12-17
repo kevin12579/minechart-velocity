@@ -9,5 +9,5 @@
     {"id": "votifierplus", "optional": true},
     {"id": "nuvotifier", "optional": true}
   ],
-  "main": "gg.minechart.velocity.MinechartVelocity"
+  "main": "kr.minechart.velocity.MinechartVelocity"
 }

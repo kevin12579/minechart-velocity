@@ -1,4 +1,4 @@
-package gg.minechart.velocity;
+package kr.minechart.velocity;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;

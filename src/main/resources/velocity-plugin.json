@@ -1,0 +1,13 @@
+{
+  "id": "minechart",
+  "name": "Minechart",
+  "version": "${version}",
+  "description": "마인차트 접속 통계 · 추천 전달 확인 (Velocity 프록시용)",
+  "url": "https://minechart.kr",
+  "authors": ["MineChart"],
+  "dependencies": [
+    {"id": "votifierplus", "optional": true},
+    {"id": "nuvotifier", "optional": true}
+  ],
+  "main": "gg.minechart.velocity.MinechartVelocity"
+}

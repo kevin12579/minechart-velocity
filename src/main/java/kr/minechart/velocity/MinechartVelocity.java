@@ -343,7 +343,8 @@ public final class MinechartVelocity {
         return config.getProperty("api-key", "").trim();
     }
 
-    private void loadConfig() {
+    /** @return 읽었으면 true. 못 읽으면 지금 쓰던 설정을 그대로 둔다 */
+    private boolean loadConfig() {
         Path file = dataDirectory.resolve("config.properties");
         try {
             if (Files.notExists(file)) {
@@ -357,8 +358,13 @@ public final class MinechartVelocity {
                 loaded.load(reader);
             }
             config = loaded;
-        } catch (IOException e) {
-            logger.error("config.properties 를 읽지 못했어요: {}", e.getMessage());
+            if (key().isEmpty()) {
+                status = "연결 안 됨 · config.properties 의 api-key 가 비어 있어요";
+            }
+            return true;
+        } catch (IOException | IllegalArgumentException e) { // IllegalArgument: 역슬래시 u 뒤가 잘못된 것
+            logger.error("config.properties 를 읽지 못했어요. 파일이 UTF-8 인지 확인하세요: {}", e.toString());
+            return false;
         }
     }
 
@@ -368,7 +374,10 @@ public final class MinechartVelocity {
             String[] args = invocation.arguments();
             CommandSource source = invocation.source();
             if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
-                loadConfig();
+                if (!loadConfig()) {
+                    source.sendMessage(Component.text("[마인차트] 설정 파일을 읽지 못했어요. 이전 설정을 그대로 써요(자세한 내용은 콘솔)."));
+                    return;
+                }
                 source.sendMessage(Component.text("[마인차트] 설정을 다시 읽었어요."));
                 proxy.getScheduler().buildTask(MinechartVelocity.this, MinechartVelocity.this::heartbeat).schedule();
             } else if (args.length == 1 && args[0].equalsIgnoreCase("status")) {
